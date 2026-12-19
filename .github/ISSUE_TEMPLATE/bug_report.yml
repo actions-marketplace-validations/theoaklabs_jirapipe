@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a sync error, schema issue, auth failure, or SQL bug in JiraPipe.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact all Jira API tokens, emails, site URLs, warehouse DSNs, and license keys before submitting.
+        For security vulnerabilities, do not open a public issue. Email `support@theoaklabs.com` as described in `SECURITY.md`.
+  - type: dropdown
+    id: destination
+    attributes:
+      label: Destination
+      options:
+        - parquet
+        - s3 (S3 / R2 / MinIO)
+        - postgres
+        - bigquery
+        - snowflake
+        - audit / CLI only
+    validations:
+      required: true
+  - type: dropdown
+    id: auth_mode
+    attributes:
+      label: Auth Mode
+      options:
+        - Classic email + API token (Basic Auth)
+        - Scoped token (--scoped-token / --cloud-id)
+        - Bearer service account (--auth-mode bearer)
+        - Unknown / N/A
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: JiraPipe Version or Container Digest
+      placeholder: "e.g. v1.1.0 or ghcr.io/theoaklabs/jirapipe@sha256:..."
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command & Flags (secrets redacted)
+      description: Share the exact CLI command or GitHub Action configuration with secrets removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error Output / Traceback
+      description: Paste the relevant error log lines (redacted).
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Preflight Checks
+      options:
+        - label: I ran with `--log-http-hosts` and confirmed all outbound requests stayed strictly on my Jira host and destination.
+          required: false
+        - label: I confirmed no secrets, tokens, or real customer tickets are pasted above.
+          required: true

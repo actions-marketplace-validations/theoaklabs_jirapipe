@@ -1,8 +1,15 @@
 # JiraPipe
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo_%26_Calculator-theoaklabs.com-0891b2)](https://www.theoaklabs.com/jirapipe)
+[![Release](https://img.shields.io/github/v/release/theoaklabs/jirapipe)](https://github.com/theoaklabs/jirapipe/releases)
+[![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Ftheoaklabs%2Fjirapipe%3Av1-1e293b)](https://github.com/theoaklabs/jirapipe/pkgs/container/jirapipe)
+[![License](https://img.shields.io/badge/License-Source--Available-0f766e)](./LICENSE)
+
 **Zero-egress Customer-VPC Docker and GitHub Action runner syncing Jira & JSM Cloud into Postgres, Parquet, S3/R2, BigQuery, and Snowflake.**
 
 JiraPipe runs entirely inside your own VPC, Kubernetes cluster, or GitHub Actions runner. Your Jira API tokens and warehouse credentials never leave your infrastructure, with **zero outbound phone-home** and flat-rate offline Ed25519 licensing (no per-row MAR tax or Jira seat multiplier).
+
+> **See it live:** Watch the real CLI screen recording and model your Fivetran MAR and Alpha Serve savings at **[theoaklabs.com/jirapipe#calculator](https://www.theoaklabs.com/jirapipe#calculator)**.
 
 ## Architecture Guarantees
 
@@ -115,7 +122,13 @@ Every tier unlocks **all 6 normalized tables**, `is_initial_state` changelog rec
 | **Team** | `$119/mo` (`$1,190/yr`) | `250,000` issues (`3` sites) | All 5 destinations (adds BigQuery & Snowflake) |
 | **Scale** | `$249/mo` (`$2,490/yr`) | Unlimited issues & sites | All 5 destinations + priority async support |
 
-*Annual keys last 370 days so DevOps teams rotate CI secrets once per year. Monthly keys emit a 7-day warning prior to expiry.*
+*Paid monthly plans include a **14-day free trial**. Annual keys last 370 days so DevOps teams rotate CI secrets once per year. Monthly keys emit a 7-day warning prior to expiry. Start a trial or grab a key at [theoaklabs.com/jirapipe#pricing](https://www.theoaklabs.com/jirapipe#pricing).*
+
+## Technical Guides
+
+- [Fivetran Jira MAR Alternative](https://www.theoaklabs.com/jirapipe/fivetran-jira-mar-alternative)
+- [Alpha Serve & Atlassian Analytics Alternative](https://www.theoaklabs.com/jirapipe/alpha-serve-bigquery-alternative)
+- [Jira Cloud Time in Status SQL](https://www.theoaklabs.com/jirapipe/jira-time-in-status-sql)
 
 ## License
 
