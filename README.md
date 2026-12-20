@@ -122,7 +122,14 @@ Every tier unlocks **all 6 normalized tables**, `is_initial_state` changelog rec
 | **Team** | `$119/mo` (`$1,190/yr`) | `250,000` issues (`3` sites) | All 5 destinations (adds BigQuery & Snowflake) |
 | **Scale** | `$249/mo` (`$2,490/yr`) | Unlimited issues & sites | All 5 destinations + priority async support |
 
-*Paid monthly plans include a **14-day free trial**. Annual keys last 370 days so DevOps teams rotate CI secrets once per year. Monthly keys emit a 7-day warning prior to expiry. Start a trial or grab a key at [theoaklabs.com/jirapipe#pricing](https://www.theoaklabs.com/jirapipe#pricing).*
+*Paid monthly plans include a **14-day free trial**. Annual keys last 370 days so DevOps teams rotate CI secrets once per year. Monthly keys emit a 7-day warning prior to expiry. Start a trial or grab a key at [theoaklabs.com/jirapipe#pricing](https://www.theoaklabs.com/jirapipe#pricing). Manage or cancel anytime via the [Stripe Customer Portal](https://billing.stripe.com/p/login/6oU3cpg0Sag2aIh5q82wU00).*
+
+## What JiraPipe Doesn't Do (Honest Scope)
+
+- **Not a hosted SaaS connector or web UI:** You run the Docker container or GitHub Action inside your own VPC or CI runner so Jira tokens never touch Oak Labs servers.
+- **Not a two-way sync or Jira Server/Data Center tool:** Read-only one-way sync for **Jira Cloud and JSM Cloud** only; it does not write back into Jira or connect to on-prem Server/Data Center.
+- **Not a hosted BI dashboard tool:** Lands normalized tables and starter SQL templates for DuckDB, Metabase, Power BI, Looker, or Tableau.
+- **Does not download binary file attachments:** Syncs issues, changelogs, sprints, worklogs, custom fields, and JSM SLAs without pulling heavy binary attachment blobs.
 
 ## Technical Guides
 
